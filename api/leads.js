@@ -14,9 +14,8 @@ export default async function handler(req,res){
     status:l.status||"new",budget_max:l.budget_max||null,score:l.score||0,segment:l.segment||"Cold"}));
   if(!rows.length) return res.status(400).json({error:"no_valid_leads"});
   let r; try{ r=await fetch(`${SUPABASE_URL}/rest/v1/leads?on_conflict=agency_id,phone_e164`,{
-    method:"POST",headers:{apikey:SUPABASE_SERVICE_ROLE_KEY,
-    Authorization:`Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,"Content-Type":"application/json",
+    method:"POST",headers:{apikey:SUPABASE_SERVICE_ROLE_KEY,...(SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_")?{}:{Authorization:`Bearer ${SUPABASE_SERVICE_ROLE_KEY}`}),"Content-Type":"application/json",
     Prefer:"resolution=merge-duplicates"},body:JSON.stringify(rows)}); }catch(e){ return res.status(502).json({error:"supabase_unreachable"}); }
-  if(!r.ok) return res.status(502).json({error:"supabase_write_failed",status:r.status});
+  if(!r.ok){const t=(await r.text()).slice(0,300);return res.status(502).json({error:"supabase_write_failed",status:r.status,detail:t});}
   return res.status(200).json({synced:rows.length});
 }
