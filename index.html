@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PropertyLead AI — Demo</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="brand"><span class="logo">◆</span><div><strong>PropertyLead AI</strong><small>Sample Realty · Mohali — DEMO</small></div></div>
+<nav><a href="#demo">Live Demo</a><a href="#dashboard">Dashboard</a><a href="#pricing">Pricing</a></nav>
+<span class="badge" id="modeBadge">Local demo mode</span></header>
+<section class="hero"><div><p class="eyebrow">FOR REAL ESTATE AGENCIES</p>
+<h1>Every enquiry answered in 60 seconds.<br>Qualified. Followed up. Visit booked.</h1>
+<p class="sub">Try it below: submit an enquiry or chat like a buyer on WhatsApp (simulation). Watch the lead get scored, assigned and scheduled — live in the dashboard.</p>
+<div class="stats"><div><b>&lt;60s</b><span>first response</span></div><div><b>5</b><span>qualification questions</span></div><div><b>0</b><span>unanswered leads</span></div></div></div>
+<div class="card" id="demo"><h2>Website enquiry</h2><form id="leadForm">
+<label>Name<input required name="name" placeholder="Your name"></label>
+<label>Mobile (WhatsApp)<input required name="phone" placeholder="98765 43210"></label>
+<label>What are you looking for?<textarea name="text" rows="3" placeholder="80 lakh tak, Mohali me 3BHK, 2-3 mahine me lena hai, loan hoga"></textarea></label>
+<label class="check"><input type="checkbox" required checked> I agree to be contacted on WhatsApp about properties.</label>
+<button>Submit enquiry →</button><p class="note" id="formMsg"></p></form></div></section>
+
+<section class="grid2"><div class="card chatcard"><h2>WhatsApp qualification <span class="sim">SIMULATION</span></h2>
+<div id="chat" class="chat"></div><form id="chatForm" class="chatbar"><input id="chatInput" placeholder="Type like a buyer… e.g. 85 lakh Mohali 3BHK">
+<button>Send</button></form><p class="note">Rule-based engine, no LLM. Live WhatsApp needs client Business Platform account + approved templates.</p></div>
+<div class="card"><h2>How it works</h2><ol class="steps">
+<li><b>Capture</b> — form / WhatsApp / portal lead, duplicate check by mobile</li>
+<li><b>Qualify</b> — budget, location, BHK, timeline, funding (Hinglish OK)</li>
+<li><b>Score</b> — transparent points, Hot / Warm / Cold with breakdown</li>
+<li><b>Alert</b> — salesperson gets summary instantly</li>
+<li><b>Follow up</b> — Day 0/1/3/7/14 until visit booked or opt-out</li>
+<li><b>Visit</b> — slot booking + reminders + no-show reschedule</li></ol>
+<button class="ghost" id="resetBtn">Reset demo data</button></div></section>
+
+<section id="dashboard"><div class="dashhead"><h2>Agency dashboard</h2><span class="sim">SAMPLE DATA — fictional leads</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="card"><div class="toolbar"><input id="search" placeholder="Search leads…">
+<select id="filterSeg"><option value="">All segments</option><option>Hot</option><option>Warm</option><option>Cold</option></select>
+<select id="filterStatus"><option value="">All statuses</option><option>new</option><option>qualifying</option><option>qualified</option><option>visit_booked</option><option>won</option><option>lost</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Lead</th><th>Source</th><th>Budget</th><th>Location</th><th>Score</th><th>Status</th><th>Next follow-up</th><th></th></tr></thead>
+<tbody id="leadRows"></tbody></table></div></div>
+<div class="grid2"><div class="card"><h3>Follow-ups due</h3><ul id="followList" class="list"></ul></div>
+<div class="card"><h3>Sales notifications (outbox)</h3><ul id="notifList" class="list"></ul></div></div>
+<div class="card" id="profile" hidden></div></section>
+
+<section id="pricing" class="pricing"><h2>Founding pilot</h2>
+<div class="pricegrid"><div class="card price hot"><h3>Pilot — 14 days</h3><b>₹9,999</b><p>One lead source · qualification + alerts + follow-up · baseline vs result report · credited to setup</p></div>
+<div class="card price"><h3>Starter</h3><b>₹14,999 + ₹4,999/mo</b><p>1 number/source · scoring · sheet/dashboard pipeline</p></div>
+<div class="card price"><h3>Growth</h3><b>₹29,999 + ₹9,999/mo</b><p>Multi-source · visit booking · weekly leakage report</p></div></div>
+<p class="note">Client pays Meta WhatsApp + usage at cost on their own accounts. No results promised — pilot measures response time, qualified leads and visits booked.</p></section>
+<footer>PropertyLead AI demo · Sample properties & leads are fictional · Built rule-based, LLM-ready architecture</footer>
+<script src="config.js"></script><script type="module" src="src/app.js"></script></body></html>
